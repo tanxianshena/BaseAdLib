@@ -1,0 +1,16 @@
+# The host's Pangle SDK loads these entry points reflectively.
+-keep class com.bytedance.sdk.openadsdk.** { *; }
+-keep class com.bytedance.pangle.** { *; }
+-keep class com.bytedance.frameworks.** { *; }
+-keep class com.bytedance.mobsec.metasec.ml.** { *; }
+-keep class com.bytedance.embedapplog.** { *; }
+-keep class com.bytedance.embed_dr.** { *; }
+-keep class com.ss.android.** { *; }
+-keep class com.bykv.vk.** { *; }
+-keep class ms.bd.c.Pgl.** { *; }
+-keep class bykvm*.** { *; }
+-keep class com.bytedance.msdk.adapter.** { public *; }
+-keep class com.bytedance.msdk.api.** { public *; }
+-keep class com.bytedance.msdk.base.TTBaseAd { *; }
+-keep class com.bytedance.msdk.adapter.TTAbsAdLoaderAdapter { public *; protected <fields>; }
+-keepattributes *Annotation*,Signature,InnerClasses,EnclosingMethod

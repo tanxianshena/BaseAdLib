@@ -56,7 +56,7 @@ open class LaunchActivity : AppBaseActivity<ActivityLaunchBinding>(R.layout.acti
             }
 
             override fun onError() {
-
+                toHome()
             }
         })
     }

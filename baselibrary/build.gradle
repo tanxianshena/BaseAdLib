@@ -1,6 +1,7 @@
 plugins {
     id 'com.android.library'
     id 'org.jetbrains.kotlin.android'
+    id 'maven-publish'
 }
 
 android {
@@ -9,6 +10,15 @@ android {
 
     defaultConfig {
         minSdk 24
+        consumerProguardFiles 'consumer-rules.pro'
+    }
+
+    publishing {
+        singleVariant('release') { withSourcesJar() }
+    }
+
+    testOptions {
+        unitTests.includeAndroidResources = true
     }
 
     buildTypes {
@@ -25,9 +35,6 @@ android {
         jvmTarget = JavaVersion.VERSION_17
     }
 
-    dataBinding {
-        enabled = true
-    }
     sourceSets {
         main {
             jniLibs.srcDirs = ['libs']
@@ -39,10 +46,30 @@ dependencies {
     compileOnly fileTree(include: ['*.jar', '*.aar'], dir: 'libs')
     implementation 'androidx.core:core-ktx:1.16.0'
     implementation 'androidx.appcompat:appcompat:1.7.1'
-    implementation 'com.google.android.material:material:1.14.0'
+    implementation 'androidx.lifecycle:lifecycle-runtime:2.8.7'
     testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.robolectric:robolectric:4.17'
     androidTestImplementation 'androidx.test.ext:junit:1.3.0'
     androidTestImplementation 'androidx.test.espresso:espresso-core:3.5.1'
 
     api 'com.pangle_beta.cn:mediation-sdk:7.8.1.4'
+}
+
+afterEvaluate {
+    publishing {
+        publications {
+            release(MavenPublication) {
+                from components.release
+                groupId = 'com.github.tanxianshena'
+                artifactId = 'BaseAdLib'
+                version = project.findProperty('adLibVersion') ?: System.getenv('VERSION') ?: '1.1.0-SNAPSHOT'
+            }
+        }
+        repositories {
+            maven {
+                name = 'localBuild'
+                url = layout.buildDirectory.dir('repo')
+            }
+        }
+    }
 }
